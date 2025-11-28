@@ -1,0 +1,25 @@
+{
+  "name": "the-corporate-experience",
+  "emitLegacyScripts" : false,
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage" : {
+      "$className": "ReplicatedStorage",
+      "TLib": {
+        "$path": "TLib"
+      },
+      "Client" : {
+        "$path": "Client"
+      },
+      "Common" : {
+        "$path": "Common"
+      }
+    },
+    "ServerScriptService" : {
+      "$className": "ServerScriptService",
+      "Server" : {
+        "$path": "Server"        
+      }
+    }
+  }
+}
