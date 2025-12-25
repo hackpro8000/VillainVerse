@@ -2,6 +2,6 @@
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local Loader = require(ReplicatedStorage.Packages.Loader)
+local ModuleLib = require(ReplicatedStorage.TLib.ModuleLib)
 
-return table.freeze(Loader.LoadChildren(script))
+return ModuleLib.LoadChildren(script, "Serial")

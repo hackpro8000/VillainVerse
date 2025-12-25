@@ -4,6 +4,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local LocalPlayer = Players.LocalPlayer
 
+local GlideState = require(ReplicatedStorage.Common.Game.GlideSystem.GlideState)
 local ViewportWindow = require(ReplicatedStorage.CommonUtils.ViewportWindow)
 local LobbyNetworker = require(script.Parent.LobbyNetworker)
 
@@ -38,6 +39,7 @@ local function onLobbyAdded(lobbyInstance)
 			local newCharacterCF = relative * portal2.CFrame
 			
 			LocalPlayer.Character:PivotTo(newCharacterCF)
+			GlideState.startGlide()
 			LobbyNetworker.exitLobby()
 		end
 	end)

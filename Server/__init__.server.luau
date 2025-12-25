@@ -11,6 +11,7 @@ local Loader = require(ReplicatedStorage.Packages.Loader)
 local LoadChildren = Loader.LoadChildren
 local LoadDescendants = Loader.LoadDescendants
 local Startup = require(ReplicatedStorage.Common.Startup)
+local DataLib = require(ReplicatedStorage.TLib.DataLib)
 local DataLibReplicator = require(ReplicatedStorage.TLib.DataLibReplicator)
 
 -- [?] Load different directories
@@ -27,6 +28,7 @@ LoadChildren(F.Developer)
 -- [?] Start the boot cycle
 Startup.init()
 DataLibReplicator:Init()
+DataLib.Networking:Start()
 Startup.start()
 
 -- [?] Wait for the game to close and end the boot cycle

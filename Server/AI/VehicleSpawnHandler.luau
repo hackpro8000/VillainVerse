@@ -1,5 +1,6 @@
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
 
 local CommonResources = game.ReplicatedStorage.CommonResources
 local VehiclePrefabs = CommonResources.Prefabs.Vehicles
@@ -17,6 +18,13 @@ local ColorProbability = require(game.ReplicatedStorage.Common.Configuration.Veh
 local VEHICLE_MAX_SPAWN_DISTANCE = 512
 local VEHICLE_MIN_SPAWN_DISTANCE = 256
 local MAX_VEHICLES_PER_PLAYER = 25
+
+--[[
+	ONLY APPLICABLE IN STUDIO!
+]]
+if RunService:IsStudio() then
+	MAX_VEHICLES_PER_PLAYER = 5
+end
 
 local VehicleSpawnhandler = {}
 local PathMemory = {}
@@ -298,13 +306,15 @@ local function HandlePlayerRemoving(player)
 	task.cancel(CoroutineMemory[player])
 end
 
-for _, player in Players:GetPlayers() do
-	HandlePlayerAdded(player)
-end
-Players.PlayerAdded:Connect(HandlePlayerAdded)
-Players.PlayerRemoving:Connect(HandlePlayerRemoving)
+Startup.RegStart(function()
+	for _, player in Players:GetPlayers() do
+		HandlePlayerAdded(player)
+	end
+	Players.PlayerAdded:Connect(HandlePlayerAdded)
+	Players.PlayerRemoving:Connect(HandlePlayerRemoving)
 
-task.spawn(SpawnPointGenerationCoroutine)
-task.spawn(DespawningCoroutine)
+	task.spawn(SpawnPointGenerationCoroutine)
+	task.spawn(DespawningCoroutine)
+end)
 
 return VehicleSpawnhandler

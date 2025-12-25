@@ -1,6 +1,6 @@
-local function ChangeButtonColor(buttonRig : typeof(script.ButtonType))
+local function ChangeButtonColor(buttonRig)
 	local mutator = {}
-	
+
 	mutator.setUpperColor = function(color : Color3)
 		buttonRig.Upper.BackgroundColor3 = color
 

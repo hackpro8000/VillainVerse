@@ -57,6 +57,16 @@ function Actions:DamageDestructible(destructibleID : string, damage : number, me
 	self:DoActionRaw("HealDestructible", destructibleID, -damage) -- why does this look so clean??
 end
 
+function Actions:UpdateDestructibleInstance(destructibleID : string, newInstanceStreamableID : string)
+	assert(destructibleID, "Parameter `destructibleID` cannot be nil!")
+	assert(self.Data.Destructibles[destructibleID], `Couldn't find destructible {destructibleID}!`)
+	
+	self:Set(
+		DataLib.Path("Destructibles", destructibleID, "InstanceStreamableID"),
+		newInstanceStreamableID
+	)
+end
+
 DestructionDataContainer:SetActionsFromObject(Actions)
 DataLibReplicator.addDataContainer("DestructionDataContainer", DestructionDataContainer)
 

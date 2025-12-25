@@ -1,3 +1,5 @@
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
 local Promise = require(game.ReplicatedStorage.Packages.Promise)
 local Signal = require(game.ReplicatedStorage.Packages.Signal)
 
@@ -67,7 +69,7 @@ function VehicleComponentBase:_newObject(vehicle, vehicleComponentInstance)
 	return newObject
 end
 
-return function(componentType)
+return function(componentType) : setmetatable<{}, typeof(VehicleComponentBase)>
 	local self = setmetatable({}, VehicleComponentBase)
 	self.__index = self
 	self._hasConstructed = false

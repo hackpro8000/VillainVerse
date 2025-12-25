@@ -12,6 +12,7 @@ local LoadChildren = Loader.LoadChildren
 local Iris = require(game.ReplicatedStorage.CommonUtils.Iris)
 local ReplicaClient = require(ReplicatedStorage.CommonUtils.ReplicaClient)
 local Startup = require(ReplicatedStorage.Common.Startup)
+local DataLib = require(ReplicatedStorage.TLib.DataLib)
 local DataLibReplicator = require(ReplicatedStorage.TLib.DataLibReplicator)
 
 if not game:IsLoaded() then
@@ -25,6 +26,7 @@ Iris.Init()
 Startup.RegStart(function()
 	ReplicaClient.RequestData()
 	DataLibReplicator:Init()
+	DataLib.Networking:Start()
 end)
 
 -- [?] Load different directories

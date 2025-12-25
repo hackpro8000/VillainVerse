@@ -193,6 +193,21 @@ function WeaponGun:Equipped()
 			self.aiming = false
 		end
 	end))
+
+	self.tempCleanup:Add(UserActionManager.bindTo("MobileAimShoot", function(input : InputObject)
+		if input.UserInputState == Enum.UserInputState.Begin then
+			self.aiming = true
+
+			if self:GetAttribute("Mode") == "Semi" then
+				self.shoot()
+			end
+
+			self.firing = true
+		elseif input.UserInputState == Enum.UserInputState.End then
+			self.aiming = false
+			self.firing = false
+		end
+	end))
 	
 	self.tempCleanup:Add(UserActionManager.bindTo("WeaponGunReload", function(input : InputObject)
 		if input.UserInputState == Enum.UserInputState.Begin then
@@ -239,21 +254,32 @@ function WeaponGun:Equipped()
 		end
 	end)
 	
-	local characterModifier = CharacterManager.addModifier("WeaponGunWeight")
-	
-	characterModifier:SetPriority(3)
-	
-	function characterModifier.Update(_, dt)
-		local humanoid = characterModifier.character:FindFirstChildOfClass("Humanoid")
-
-		if humanoid then			
+	-- Define the character modifier function (CineLib-style)
+	local function weaponGunWeightModifier(characterChanges, character, dt)
+		local humanoid = character:FindFirstChildOfClass("Humanoid")
+		
+		if humanoid then
 			local weightFac = (1-self:GetAttribute("Weight"))
 			
-			humanoid.WalkSpeed *= weightFac
-			humanoid.JumpHeight *= weightFac
-			humanoid.AutoRotate = not self.aiming
+			-- Apply humanoid properties to the changes table
+			if not characterChanges.HumanoidProperties then
+				characterChanges.HumanoidProperties = {}
+			end
+			
+			-- Multiply existing properties by weight factor (if they exist)
+			if characterChanges.HumanoidProperties.WalkSpeed then
+				characterChanges.HumanoidProperties.WalkSpeed *= weightFac
+			end
+			if characterChanges.HumanoidProperties.JumpHeight then
+				characterChanges.HumanoidProperties.JumpHeight *= weightFac
+			end
+			
+			characterChanges.HumanoidProperties.AutoRotate = not self.aiming
 		end
 	end
+	
+	-- Add the modifier using CineLib-style format "modifierID@priority"
+	CharacterManager.addModifier("WeaponGunWeight@3", weaponGunWeightModifier)
 end
 
 function WeaponGun:_update()	

@@ -10,7 +10,7 @@ UserActionManager.createAction {
 UserActionManager.createAction {
 	Name = "Throw",
 	Triggers = {
-		Enum.KeyCode.T
+		Enum.UserInputType.MouseButton1
 	}
 }
 

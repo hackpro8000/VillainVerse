@@ -1,3 +1,4 @@
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 export type UserActionDef = {
 	Name : string,
 	Triggers : {Enum.UserInputType | Enum.KeyCode},
@@ -5,7 +6,7 @@ export type UserActionDef = {
 }
 
 local ConstructibleClass = require(game.ReplicatedStorage.CommonUtils.ConstructibleClass)
-local Signal = require(game.ReplicatedStorage.Packages.Signal)
+local OrderedSignal = require(ReplicatedStorage.TLib.OrderedSignal)
 
 local UserActionClass, UserAction = ConstructibleClass()
 
@@ -13,9 +14,9 @@ function UserActionClass.__call(tbl, def : UserActionDef)
 	local self = setmetatable({}, UserAction)
 	
 	self.Name = def.Name
-	self.Triggers = def.Triggers
+	self.Triggers = def.Triggers or {}
 	self.ActivateWhenTextboxFocused = def.ActivateWhenTextboxFocused or false
-	self.OnTrigger = Signal.new()
+	self.OnTrigger = OrderedSignal.new()
 	self.state = false
 	
 	return self

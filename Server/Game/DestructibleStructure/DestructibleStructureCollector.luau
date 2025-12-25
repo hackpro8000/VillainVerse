@@ -26,7 +26,7 @@ end
 
 local function onStart()
 	for _, instance : Instance in CollectionService:GetTagged("DestructibleStructure") do
-		task.spawn(onAdded, instance)
+		task.defer(onAdded, instance)
 	end
 	
 	CollectionService:GetInstanceAddedSignal("DestructibleStructure"):Connect(onAdded)

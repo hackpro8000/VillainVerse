@@ -2,6 +2,7 @@ local Players = game:GetService("Players")
 
 local VehicleComponentBase = require(script.Parent.Parent.VehicleComponentBase)
 local NPC = require(script.Parent.Parent.Parent.NPC)
+local SeatPrompt = require(script.SeatPrompt)
 
 local Seat = VehicleComponentBase(script.Name)
 
@@ -48,7 +49,7 @@ function Seat:SitPlayer(player)
 end
 
 function Seat:CreatePrompt()
-	local proximityPrompt = Instance.fromExisting(script.SeatPrompt)
+	local proximityPrompt = Instance.fromExisting(SeatPrompt)
 	proximityPrompt.Parent = self.instance.Seat:FindFirstChild("PromptAttachment") or self.instance.Seat
 	proximityPrompt.Triggered:Connect(function(player)
 		self:EjectOccupant()

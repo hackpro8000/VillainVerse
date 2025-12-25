@@ -18,6 +18,9 @@ local PlayerProgressionConfiguration = require(Common.Configuration.PlayerProgre
 local PhysicalUpgradeMap = require(Common.Configuration.PowerUpgradesConfiguration.PhysicalUpgradeMap)
 local CharacterManager = require(Client.Character.CharacterManager)
 local CameraManager = require(ReplicatedStorage.Client.PlayerCamera.CameraManager)
+local PlayerProfileDataContainer = require(ReplicatedStorage.Common.PlayerProfileSystem.PlayerProfileDataContainer)
+local PlayerProfileHelper = require(ReplicatedStorage.Common.PlayerProfileSystem.PlayerProfileHelper)
+local PlayerProfileAbilityLevels = require(ReplicatedStorage.Common.PlayerProfileSystem.PlayerProfileStateContainers.PlayerProfileAbilityLevels)
 
 
 local PowerStation = PlayerUI()
@@ -58,8 +61,8 @@ end
 
 local function getStatClone(profile, upgradeMap, statName, statDisplayName)
 	local clone = PowerStation.root.Stats.StatTemplate:Clone()
-	local statLevel = profile.Data.ability_levels[statName]
-	local upgradeCost = PhysicalUpgradeMap:ComputeMoneyRequired(statName, statLevel, profile.Data.rebirths)
+	local statLevel = profile.ability_levels[statName]
+	local upgradeCost = PhysicalUpgradeMap:ComputeMoneyRequired(statName, statLevel, profile.rebirths)
 	
 	clone.StatName.Text = statDisplayName
 	clone.StatLevel.Text = statLevel
@@ -150,13 +153,25 @@ function PowerStation:ViewPowerStation(powerStation)
 	local cameraCleanupFunction = PowerStationCamera(powerStation)
 	currentViewCleanup = Trove.new()
 	currentViewCleanup:Add(cameraCleanupFunction)
-	
-	UserProfileManager.fetch(LocalPlayer):andThen(function(profile)
+
+	PlayerProfileHelper.fetch(LocalPlayer):Then(function(profile)
 		renderStats(PhysicalUpgradeMap, profile)
-		
-		currentViewCleanup:Add(profile:ListenToRaw(function()
-			renderStats(PhysicalUpgradeMap, profile)
-		end))
+	end)
+
+	PlayerProfileAbilityLevels.addLevel.listen(function(userIDString: string)
+		if userIDString ~= `{LocalPlayer.UserId}` then
+			return
+		end
+
+		renderStats(PhysicalUpgradeMap, PlayerProfileHelper.getPlayerProfile(LocalPlayer))
+	end)
+
+	PlayerProfileAbilityLevels.subLevel.listen(function(userIDString: string)
+		if userIDString ~= `{LocalPlayer.UserId}` then
+			return
+		end
+
+		renderStats(PhysicalUpgradeMap, PlayerProfileHelper.getPlayerProfile(LocalPlayer))
 	end)
 	
 	self:SetVisible(true)
